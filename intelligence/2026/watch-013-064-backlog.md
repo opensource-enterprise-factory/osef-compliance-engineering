@@ -83,3 +83,97 @@ Priorité : P0. Responsable proposé : ADVISE + responsable commercial.
 
 ## ConformAI (distinct)
 Transmettre uniquement enseignements publics validés: états ERROR/UNKNOWN, couverture, références, preuve horodatée vérifiée, autorisations exports, validation humaine. Aucun état actuel du MVP présumé.
+
+## Plan opérationnel COMP-EXEC — proposition 01/12/2026
+PR #60 fusionnée. Parent #59. 9 lots, 36 tâches, 90 JP de 8h, charge hypothétique hors attente externe et préparation complète des socles Labs non validés. S1 1–7 déc, S2 8–21 déc, S3 22 déc–10 janv, S4 11–24 janv 2027. S1 exceptionnel court (échéance NIST); S3 congés à confirmer. Dates non engagements.
+| Sprint | Charge JP | Capacité cible minimale avec réserve 20% (JP) |
+|---|---:|---:|
+| S1 | 17 | 22 |
+| S2 | 31 | 39 |
+| S3 | 23 | 29 |
+| S4 | 19 | 24 |
+Hypothèse 8 personnes à 2 JP/semaine (16 JP/semaine avant réserve); S1 et S2 sont susceptibles de surcharge selon calendrier, S3 capacité à recalculer selon congés; ne pas démarrer plus de 3 lots techniques simultanément sans capacité démontrée. Prioriser BEAC et NIST, puis POL/OSC. Déplacer les travaux sans échéance externe si capacité insuffisante. Charges non affectées nominativement. Prévoir budget sandbox et expertise juridique séparément.
+| Lot | Issue | JP | Profil |
+|---|---|---:|---|
+| Qualification marchés BEAC | #61 | 10 | ADVISE — responsable commercial + juriste marchés + experts métier |
+| Policy Engineering & Safety Gate | #62 | 11 | BUILD — Policy Engineer L2/L3 + OPERATE SRE |
+| OSCAL Semantic Interoperability | #63 | 10 | BUILD — Standards Engineer L2/L3 + architecte L4 |
+| Trusted Evidence Engineering | #64 | 10 | BUILD — Evidence Engineer L3 + OPERATE SOC/SRE |
+| Financial Cloud Compliance | #65 | 9 | BUILD — Cloud Security Engineer L3 + OPERATE |
+| GRC & Agentic Compliance | #66 | 10 | BUILD — GRC Integration Engineer L3 + AI/Security Engineer L4 |
+| Supply Chain & Operational Resilience | #67 | 10 | BUILD — DevSecOps L3 + OPERATE Reliability Engineer + expert PCA |
+| AI Governance & Regulatory Intelligence | #68 | 10 | ADVISE — expert risques IA + BUILD AI Engineer L4 + juriste |
+| Regulatory Reporting & SupTech | #69 | 10 | ADVISE — expert reporting réglementaire + BUILD Data Engineer L3/L4 |
+### BEAC — Qualification marchés BEAC (#61)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| BEAC-01 | S1 | 2 | Aucune | Récupérer avis, règlements, TDR et additifs des trois marchés; vérifier dates et conditions | Registre des sources daté, lacunes explicites |
+| BEAC-02 | S1 | 2 | BEAC-01 | Vérifier entité candidate, références, conflits, groupement et critères éliminatoires | Matrice d'éligibilité par marché avec pièces |
+| BEAC-03 | S1 | 2 | BEAC-02 | Évaluer capacité, partenaires et budget de réponse; décider Go/No-Go | Trois décisions motivées, validées par responsable |
+| BEAC-04 | S2 | 4 | BEAC-03 (GO uniquement) | Préparer plan de réponse et revue indépendante; vérifier date avant dépôt | Checklist de conformité et calendrier; aucune soumission automatique |
+
+### POL — Policy Engineering & Safety Gate (#62)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| POL-01 | S1 | 2 | Socle LAB-002/003 | Épingler OPA/Kyverno, vérifier releases/PR, préparer fixtures | Versions et résultats de référence consignés |
+| POL-02 | S1 | 3 | POL-01 | Tester bundles, schémas, paramètres et sélecteurs | 10 scénarios comparatifs et divergences expliquées |
+| POL-03 | S2 | 4 | POL-02 | Tester cluster inaccessible, mutations et réconciliation; contrôler état final et couverture | 20 scénarios au total; jamais PASS si erreur ou couverture insuffisante |
+| POL-04 | S2 | 2 | POL-03 | Intégrer CI, rollback et revue upstream | PR revue; rollback démontré; liens upstream sans doublon |
+
+### OSC — OSCAL Semantic Interoperability (#63)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| OSC-01 | S1 | 2 | Socle LAB-001 | Épingler schémas et validateurs; créer catalogues synthétiques | Versions, licence et fixtures valides |
+| OSC-02 | S2 | 3 | OSC-01 | Tester UUID, imports et objectifs XML/JSON | Cas valides acceptés; incohérences injectées détectées ou limites expliquées |
+| OSC-03 | S2 | 3 | OSC-02 | Qualifier C2P et plugin compatible sur cinq contrôles | Résultats OSCAL traçables; décision réutiliser/adapter |
+| OSC-04 | S2 | 2 | OSC-03 | Revue indépendante, documentation et retour upstream si utile | Reproduction propre et ADR approuvée |
+
+### EVD — Trusted Evidence Engineering (#64)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| EVD-01 | S2 | 2 | Socle LAB-005; OSC-01 | Définir schéma preuve, stockage et provenance; qualifier PR RFC3161 | Modèle et version source documentés |
+| EVD-02 | S2 | 3 | EVD-01 | Construire TSA locale et vérification OpenSSL; tester altération et chaîne invalide | 10 preuves synthétiques vérifiables; aucune erreur acceptée |
+| EVD-03 | S3 | 3 | EVD-01 | Tester couverture Wazuh, perte de source, reprise et expiration | Sources attendues/observées; alertes et chronologie |
+| EVD-04 | S3 | 2 | EVD-02, EVD-03 | Tester réutilisation des preuves et revue indépendante | Liens multiples, accès contrôlé, résultats reproductibles |
+
+### CLD — Financial Cloud Compliance (#65)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| CLD-01 | S2 | 2 | Socle LAB-004; OSC-01 | Qualifier versions Prowler, licences FINOS et capacités communautaires | Matrice couverture/édition/licence |
+| CLD-02 | S3 | 3 | CLD-01 | Mapper dix contrôles FINOS/OSCAL; exécuter cinq contrôles en sandbox autorisée | 10 mappings et 5 contrôles reproductibles; lecture seule |
+| CLD-03 | S3 | 2 | CLD-01 | Tester UTF-8 Windows/Linux et chargement incomplet | 20 fixtures; aucune perte silencieuse |
+| CLD-04 | S3 | 2 | CLD-02, CLD-03 | Revue, nettoyage, coûts et pistes upstream | Rapports comparatifs, teardown et PR revue |
+
+### GRC — GRC & Agentic Compliance (#66)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| GRC-01 | S2 | 2 | Socle LAB-006; OSC-01 | Qualifier CISO Assistant/Trestle MCP, API et éditions; sauvegarder sandbox | Inventaire capacités et restauration de référence |
+| GRC-02 | S3 | 3 | GRC-01 | Tester mappings, droits API et exports, erreurs MCP et secrets | 12 tests minimum; aucune divulgation ni faux succès |
+| GRC-03 | S3 | 3 | GRC-01, POL-03 | Prototype configuration GRC versionnée et approbation humaine | Diff, PR, déploiement sandbox et rollback |
+| GRC-04 | S3 | 2 | GRC-02, GRC-03 | Revue indépendante, documentation des limites et intégration preuve | Recette signée en interne; aucun secret |
+
+### SUP — Supply Chain & Operational Resilience (#67)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| SUP-01 | S1 | 2 | Socles LAB-001/005 | Vérifier avis de sécurité, versions et exposition; définir périmètre SBOM | Inventaire et décisions correctives datées |
+| SUP-02 | S3 | 3 | SUP-01 | Générer SBOM, corriger dépendances par PR et rescanner | 3 cas de remédiation synthétiques; tests avant/après |
+| SUP-03 | S4 | 3 | SUP-02, EVD-02 | Exercice de restauration et dossier de preuve; mesurer RTO/RPO | Objectifs et mesures distincts; rollback documenté |
+| SUP-04 | S4 | 2 | SUP-03 | Qualifier CRA/SOC2/OSERA et limites juridiques avec expert | Matrice applicabilité; aucune certification revendiquée |
+
+### AI — AI Governance & Regulatory Intelligence (#68)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| AI-01 | S1 | 2 | Aucune | Revoir NIST 800-221r1 avant 7 décembre; décider contribution | Note et décision avant échéance; soumission uniquement autorisée |
+| AI-02 | S2 | 2 | AI-01 | Revoir taxonomie NIST avant 18 décembre et matrice FSB/MAS/FCA/ISO | Sources et statut juridique différenciés; décision contribution |
+| AI-03 | S4 | 3 | Socle LAB-007; AI-02 | Inventorier dix usages IA fictifs et définir contrôles/risques | 10 usages, propriétaires et mesures proportionnées |
+| AI-04 | S4 | 3 | AI-03, OSC-02 | Évaluer RAG et revue humaine sur corpus autorisé | 20 questions dont 5 hors corpus; ≥85% répondables, 5/5 abstentions; citations vérifiées |
+
+### REP — Regulatory Reporting & SupTech (#69)
+| Tâche | Sprint | JP | Dépendance | Action | Recette |
+|---|---|---:|---|---|---|
+| REP-01 | S2 | 2 | Aucune | Qualifier FSB/EBA/SARB/BCBS; préparer décision consultation FSB | Note sourcée et décision avant 8 janvier |
+| REP-02 | S4 | 3 | REP-01, OSC-02 | Modéliser trois entités et données de reporting versionnées | Schéma, dictionnaire, périmètres et droits |
+| REP-03 | S4 | 3 | REP-02, GRC-02 | Produire exports expérimentaux et tests de cohérence | 3 périmètres, aucune référence orpheline; xBRL-CSV non revendiqué sans validation |
+| REP-04 | S4 | 2 | REP-03 | Revue indépendante et estimation pilote commercial | Rapport de limites, recette et hypothèses validables |
+### Pilotage
+Revue hebdomadaire 30 min; responsable practice valide capacité, arbitrages et jalons; ingénieur pilote produit PR, relecteur indépendant valide, ADVISE valide applicabilité avec expert compétent, OPERATE valide observabilité et reprise. KPI : tâches validées/36, JP consommés et reste, blocages, tests réussis/attendus, contributions soumises/fusionnées distinctes, décisions commerciales. Ne pas fermer les Labs parents automatiquement. Les résultats sensibles et dossiers de candidature restent privés. ConformAI reçoit seulement des enseignements validés, sans modification produit.
