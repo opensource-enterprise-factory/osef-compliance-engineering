@@ -1,5 +1,5 @@
 # Backlog consolidé — 9 lots
-Les lots enrichissent les Labs existants, sans recréer les mêmes laboratoires. Aucun responsable nommé ni exécution acquise. P0 d'abord; puis P1, après revue des sources et disponibilité. Toute source N reste bloquée pour les décisions dépendantes.
+Les lots enrichissent les Labs existants, sans recréer les mêmes laboratoires. Aucun responsable nommé ni exécution acquise. P0 d'abord; puis P1, après revue des sources et disponibilité. Revue complémentaire du 01/12/2026 : 49 noyaux factuels vérifiés, 3 confirmations partielles (BEAC 049–051), aucune fiche au statut N. Les décisions dépendant des assertions secondaires non confirmées ou des documents BEAC restent bloquées. Ne pas confondre source retrouvée, preuve d'efficacité, conformité juridique et éligibilité commerciale.
 ## Cloud — Contrôles cloud portables et multilingues
 Fiches : WATCH-013, WATCH-027, WATCH-059.
 Priorité : P1/P2 selon fiche. Responsable proposé : BUILD + OPERATE.
@@ -75,7 +75,7 @@ Priorité : P1/P2 selon fiche. Responsable proposé : BUILD + OPERATE.
 ## BEAC — Qualification marchés BEAC
 Fiches : WATCH-049, WATCH-050, WATCH-051.
 Priorité : P0. Responsable proposé : ADVISE + responsable commercial.
-- [ ] Vérifier avis/additifs, références, conflits, capacité et partenaires; Go/No-Go avant engagement.
+- [ ] Récupérer les trois avis PDF officiels (liens dans le registre), leurs règlements et additifs; confirmer dates/heures, frais, références, critères, groupements, conflits, capacité et partenaires. Portail confirme uniquement références et objets; Go/No-Go avant engagement. Échéances antérieures rapportées : 23/12/2026 (175/179) et 07/01/2027 (178), non reconfirmées.
 - [ ] Vérifier sources restantes, versions, licences, autorisations et doublons upstream.
 - [ ] Produire PR avec tests, résultats attendus/réels, revue indépendante, rollback et limites; aucune donnée client publique.
 - [ ] Rattacher livrables aux issues existantes : #27, #28, #29, #21.
