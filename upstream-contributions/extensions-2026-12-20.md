@@ -68,3 +68,26 @@ Sources OSEF : [10 WATCH](../intelligence/2026/12/20-comp-01-10.md) ([PR #77](ht
 - Réemploi #37/#14/#21/#63, fixture OSCAL de piste 07, WATCH-05/07/09, Meetup #22/#26, #28/#31. Travail : utiliser un corpus synthétique versionné, validation schéma et erreur de référence, trace CI et messages d'erreur ; cas négatif déterministe et suite ciblée des tests. Comparer doc officielle et tests existants ; si lacune confirmée, préparer test/doc minimal suivant conventions.
 - Livrable : scripts, CI locale, résultat avant/après si correction, test/documentation et décision interne ; pas de nouveau test si déjà couvert. Ne pas dupliquer la fixture dans deux Labs ; faire référence au même artefact avec licences compatibles.
 
+## UP-COMP-20261220-09 — OPA : preuves de décision et dates d'effet
+- P2 ; L2/L3 ; Policy Engineer Rego/QA ; 1 JP brut. [Contribution OPA](https://www.openpolicyagent.org/docs/contributing), [Policy testing](https://www.openpolicyagent.org/docs/policy-testing), [guide code](https://www.openpolicyagent.org/docs/contrib-code). Aucun ticket amont confirmé ; sujet pédagogique OSEF, pas bug moteur.
+- Réemploi #38, LAB-002 #15/#62, WATCH-03/09, Finance #110/#135, Meetups #22/#117, #28/#31. Distinguer décision de politique générique et règle réglementaire. Cas de liste fictive future, source inconnue, décision expirée ; fixtures originales et oracle indépendant ; tests allow/deny/unknown explicites, sans prétendre qu'OPA implémente un état métier natif UNKNOWN.
+- Livrable : tests Rego et résultat, documentation de limites et différence démontrée vs exemples officiels, test moteur Go seulement si vrai défaut confirmé. Si contribution à OPA, tests requis et commits signés selon guide ; ne publier aucune règle ou liste réelle.
+
+## Parcours historiques conservés, non nouveaux
+- #40 OpenSCAP ([dépôt](https://github.com/OpenSCAP/openscap)) : réemploi #18, distinguer couverture SCAP de CTI Wazuh. Aucun défaut propre OpenSCAP identifié dans WATCH-01 ; proposer travail upstream seulement sur anomalie SCAP reproduite.
+- #41 Prowler ([guide](https://github.com/prowler-cloud/prowler/contribute)) : réemploi #17/#65 ; WATCH-02 concerne Kyverno et non un nouveau défaut Prowler. Ne pas créer une fiche Prowler ni requalifier les issues historiques sans signal indépendant.
+- NetworkX, PostgreSQL/pgvector, Inji, X-Road et autres composants des labs : réemploi prévu, pas de nouveau besoin upstream démontré. Veiller à ce que les propositions servent réellement les projets.
+
+## Mobilisation proposée des 20 ingénieurs (sans affectations nominatives)
+| Équipe de 4 proposée | Pistes | Priorité et résultat attendu |
+|---|---|---|
+| A Evidence & Policy | 01,02 | Reproductions CTI et gate CLI, aucun correctif présumé |
+| B Digital Trust | 03,04 | Dossier revue W3C et décision avant échéance CR |
+| C Standards & Reporting | 05,07,08 | Fixture commune, validation, documentation XBRL/OSCAL/Trestle |
+| D GRC & Policy | 06,09 | Tests d'intégrité de version et politique temporelle |
+| E QA/Governance | transverse | Licences, sécurité, relecture indépendante, déduplication, état des preuves et autorisation |
+La capacité soirs/week-ends, disponibilités et allocation nette restent à confirmer avec les responsables des projets. Jalons indicatifs : 21–27/12 sélection/lecture ; 28/12–03/01 reproduction et documentation ; 04–08/01 revue ; 09–12/01 décision ; éventuel envoi W3C autorisé avant 17/01. Aucun résultat prévu n'est acquis. Mesurer pistes qualifiées, reproductibles, soumises, retour mainteneurs et fusion réelle séparément. Une non-reproduction honnête ou un doublon documenté est un résultat utile. Les autres échéances upstream sont à vérifier.
+
+## Suite
+Après approbation, rattacher les parcours existants #36–42 et Finance #135 aux sections pertinentes par lots de deux, sans doublon. Pour Wazuh/W3C/Arelle, décider si de nouvelles issues de suivi OSEF sont justifiées après qualification ; aucune création à ce stade. Aucune contribution externe automatique.
+
