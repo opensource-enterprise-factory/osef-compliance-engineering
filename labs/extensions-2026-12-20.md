@@ -48,3 +48,17 @@ Source canonique : [10 fiches COMP-20261220-01 à -10](../intelligence/2026/12/2
 - Étapes : qualifier la taxonomie officielle et l'accessibilité ; isoler formats/périmètres ; produire map champ/source/propriétaire/version/date/contrôle ; générer fixtures, injecter identifiants orphelins, doublons, champ manquant, périmètre/date erronés, incohérences inter-entités ; vérifier rapport de correction. Si taxonomie réelle inaccessible, utiliser schéma fictif explicitement NON conforme.
 - Recette : trois entités et 10 tests dont 5 négatifs, zéro erreur silencieuse, traçabilité du champ à la preuve ; aucune conformité XBRL revendiquée sans validation effective et indépendante.
 
+## 5. Delta inventaire et gouvernance IA — COMP-20261220-06
+- Parent #20/#19, #68 AI-03/04 ; appui #29 sans modifier offre ni tarifs. P1/L3 ; ADVISE risque IA + BUILD AI/GRC Engineer ; 2 JP bruts (0,5 cadrage, 1 tests, 0,5 revue).
+- Source : [CSSF prolongation questionnaire](https://www.cssf.lu/fr/2026/12/questionnaire-sur-lintelligence-artificielle/) (15/01/2027, périmètre CSSF/BCL). Ne pas reproduire ni présumer les champs officiels eDesk non accessibles.
+- Architecture : inventaire synthétique → corpus public versionné → contrôles OSCAL/CISO Assistant → rapport de revue. 4–8 vCPU/16 Gio hors inférence.
+- Étapes : reprendre les 10 usages fictifs AI-03 ; ajouter modèle/version, finalité, propriétaire, tiers, données, risques, preuves et statut de revue comme champs OSEF proposés ; contrôler données manquantes, modèle retiré, tiers inconnu, propriétaire absent, source contradictoire et hors corpus ; RAG optionnel, réponse sourcée ou abstention, jamais décision réglementaire autonome.
+- Recette : 10 usages avec propriétaires ou écart explicite, 10 contrôles négatifs, 5 cas hors corpus abstention/escalade, zéro citation inventée acceptée ; validation indépendante. Aucun accès eDesk et aucun audit client.
+
+## 6. Delta suivi transactionnel externalisé — COMP-20261220-07
+- Parent #19/#21, #66 GRC-02/04, EXT-TPRM-PASSPORT (réutiliser 3 fournisseurs et 20 contrôles existants) ; appui #67 SUP-03 et Finance #110. P1/L3 ; BUILD GRC + ADVISE tiers/AML ; 2 JP bruts (0,5 matrice, 1 tests, 0,5 revue).
+- Source : [étude CSSF du 17/12/2026](https://www.cssf.lu/fr/Document/externalisation-du-suivi-transactionnel-dans-le-secteur-de-la-gestion-collective/). Étude sectorielle, contenu détaillé non confirmé ; aucune obligation nouvelle inférée.
+- Architecture : fournisseur fictif → API sandbox/alertes synthétiques → analyste interne → contrôles GRC/OSCAL → preuves minimisées. 4 vCPU/8 Gio indicatifs.
+- Étapes : ajouter rôles et responsabilités, couverture, SLA fictifs, accès aux preuves, sous-traitance, défaillance et plan de sortie à la matrice existante ; tester retard, alerte manquante, erreur de service, changement de fournisseur, refus d'accès et restitution ; distinguer responsabilité interne et service externalisé.
+- Recette : 8 scénarios, 100% alertes attendues ou écarts explicites, zéro décision AML sans revue, test de récupération et de continuité documenté. Aucun prestataire réel, SLA contractuel ou conformité annoncés.
+
