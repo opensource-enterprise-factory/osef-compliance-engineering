@@ -1,0 +1,36 @@
+# Extensions des Labs — OSEF RegTech & Compliance Engineering — 20/12/2026
+
+Source canonique : [10 fiches COMP-20261220-01 à -10](../intelligence/2026/12/20-comp-01-10.md), [PR #77 fusionnée](https://github.com/opensource-enterprise-factory/osef-compliance-engineering/pull/77). Relu sur main le 20/12/2026. Statut : PROPOSED / NOT_RUN / NOT_PROGRAMMED. Aucune conformité réglementaire, homologation, vente ni résultat de test revendiqué. Les fiches ont été reconstruites ; les sources datées et leur statut demeurent à recontrôler au preflight, notamment préversions, drafts et entrée en vigueur des textes.
+
+## Anti-doublon et gouvernance
+- Socles : [catalogue](README.md), [extensions du 03/12](extensions-2026-12-03.md), [plan PR #72](../governance/execution-plan-pr72-2026-12.md), issues #16/#18/#19/#20/#21, lots #62/#63/#64/#66/#67/#68/#69 et Finance [#110](https://github.com/opensource-enterprise-factory/osef-open-source-payment-banking-labs/issues/110)/[#135](https://github.com/opensource-enterprise-factory/osef-open-source-payment-banking-labs/issues/135). Aucun nouveau Lab autonome ni nouvelle issue. Les huit blocs ci-dessous sont des deltas documentaires des socles et extensions existants. Aucun identifiant COMP-20261220 trouvé dans les issues cibles lues avant rédaction ; vérifier également tout travail non fusionné avant mise en œuvre.
+- PR-only, IaC, sandbox jetable isolée, clés de test, aucun secret ni donnée personnelle réelle, aucune liste de sanctions réelle redistribuée, aucun système national ou portail réglementaire connecté. Qualifier licences code/données, versions, digests, capacités et autorisations. Définir l'oracle indépendant avant tests.
+- Livrables communs : README/ADR, versions.lock, fixtures synthétiques, matrice source→contrôle→test→preuve, oracle, résultats attendus/réels séparés, rapport des limites, preuves expurgées et rollback/teardown (cibles make preflight/up/test/report/down à implémenter ou réutiliser). États de recette PASS/FAIL/UNKNOWN/ERROR distincts de NOT_RUN/BLOCKED. Interdire PASS sans preuve ; reproduction par relecteur indépendant.
+- Profils, capacités et charges indicatives proposées ; aucun titulaire affecté. Estimation brute de cadrage 17 JP (1 JP = 8 h), à confirmer après mesure des socles. Delta net non estimé ; ne pas additionner à PR #72/#73 ou au budget Finance avant arbitrage. Références croisées sans double comptage.
+- Gate : sources/licences/versions et socle validés, périmètre, sandbox et relecteur disponibles, validation humaine pour tout avis juridique ; sinon BLOCKED. Aucun contact externe ni soumission upstream sans autorisation.
+
+## Matrice des 10 WATCH — 8 parcours
+| WATCH | Extension/delta | Socle | Propriétaire du travail proposé |
+|---|---|---|---|
+| 01 | CTI coverage | COMP-LAB-005 #18 / EXT-EVD-HEARTBEAT | #64 EVD-03/04 |
+| 02 | Kyverno RC gate | COMP-LAB-003 #16 | #62 POL-01/02/03/04 |
+| 03/04 | Recognized Entities et forgery defense | EXT-KYC-ASSURANCE / INTEROP | Finance #135 L2/L4/L5/L7 |
+| 05 | XBRL reporting | COMP-LAB-008 #21 | #69 REP-02/03 |
+| 06 | Gouvernance IA | COMP-LAB-007 #20 | #68 AI-03/04 |
+| 07 | Surveillance externalisée | COMP-LAB-006 #19 ; EXT-TPRM-PASSPORT | #66 GRC-02/04 |
+| 08/09 | Graphes AML et dates d'effet pays | KYC-AML-001 / EXT-GRC-VERSION | Finance #110 |
+| 10 | Inclusion et confiance | KYC-AML-001 et Lab fédérateur | Finance #135 L7 |
+
+## 1. Delta CTI coverage — COMP-20261220-01
+- Parent canonique : #18, #64 EVD-03/04, EXT-EVD-HEARTBEAT ; #67 SUP-01/02 en appui sans charge séparée. P1/L3 ; BUILD Evidence Engineer + OPERATE SOC ; 2 JP bruts (0,5 préparation, 1 tests, 0,5 revue). Réutiliser le collecteur, ne pas créer un second SIEM.
+- Architecture : VM Debian 12 isolée ou fixtures inventaire → Wazuh candidat 4.14.5 → preuve CTI → comparateur de la base Debian datée → GRC. 4–8 vCPU/16 Gio indicatifs ; aucun paquet volontairement vulnérable en environnement connecté.
+- Source : [issue #42816](https://github.com/wazuh/wazuh/issues/42816), [tracker Debian](https://security-tracker.debian.org/tracker/CVE-2026-10536). Signal communautaire, pas reproduction confirmée.
+- Étapes : figer versions et licences ; injecter inventaire curl/libcurl et état attendu issu du tracker ; distinguer non-exposition, écart de couverture et état source inconnu ; exécuter comparaison baseline/candidat si autorisée ; tester source périmée, absence de résultat, reprise et correction ; exporter preuve minimale.
+- Recette : 8 cas dont 4 anomalies ; 100% anomalies injectées signalées, zéro PASS silencieux, chronologie et source vérifiables ; reproduction ou non-reproduction explicite. Pas de promesse de correctif upstream. Une analyse anonymisée de #42816 peut être proposée après reproduction.
+
+## 2. Delta Kyverno RC gate — COMP-20261220-02
+- Parent #16 ; #62 POL-01/02/03/04, #67 SUP-01/02 ; #39 éventuelle contribution. P1/L3 ; BUILD Policy Engineer + OPERATE SRE ; 2 JP bruts (0,5 préparation, 1 tests, 0,5 revue). Réutiliser cluster kind et règles existantes.
+- Architecture : PR Git → pipeline de qualification → kind jetable → Kyverno → résultats et rollback. 4 vCPU/8 Gio indicatifs. [Releases](https://github.com/kyverno/kyverno/releases), [images OCI](https://github.com/kyverno/kyverno/pkgs/container/kyverno/versions). v1.20.1-rc.1 et v1.19.3-rc.1 ne sont pas stables ; cette dernière signale notamment des échecs de tests.
+- Étapes : épingler baseline stable/RC, charts et digests ; contrôler signatures/provenance, SBOM, licences ; reproduire tests ciblés (admission, privilèges, mutation, exceptions expirées), comparer refus/erreurs et cluster indisponible ; conserver preuve de retour à la baseline. Aucun déploiement en production.
+- Recette : 10 cas partagés POL-02/03 avec baseline, zéro violation attendue acceptée silencieusement ; justifier tout écart, rapport de rollback et GO/NO-GO/BLOCKED. Si tests upstream en échec non expliqués, aucune promotion ; contribution proposée seulement sur cas reproductible.
+
