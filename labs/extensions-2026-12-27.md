@@ -43,3 +43,19 @@ Source : [14 WATCH](../intelligence/2026/12/27-comp-01-14.md), [PR #83 fusionné
 - Prérequis : contrat session/event/sequence/decision_version, fixtures, injection contrôlée de panne, horloge UTC, sauvegarde et objectifs RTO/RPO proposés à valider.
 - Tâches : 0,5 JP compléter contrat de migration ; 1 JP coexistence de versions et gestion des interruptions ; 1 JP reprise/rejeu contrôlé et mesures ; 0,5 JP recette indépendante. Dépendances L3/L4/L5, EXT-KYC-RECON et #64.
 - Recette : 100 sessions dont 20 pendant interruption, 10 événements dupliqués et 10 hors ordre (sous-ensembles documentés) ; réconciliation 100% avec oracle, aucun double traitement ni perte silencieuse, aucune acceptation si statut inconnu, RTO/RPO et limites mesurés, objectifs approuvés avant PASS. Rapport comparatif central/fédéré/partage ciblé sans extrapolation empirique.
+
+## EXT-20261227-03 — Cryptographic Agility & Workload Identity (priorité B/P1)
+- WATCH 01 ; Finance #135 L4/L5/K08 et Compliance #68/#67 ; offres #32/#33, Finance #138 si pertinent ; Meetup #115. Expert, 3 JP bruts ; IAM/SRE/Security/QA.
+- Sources : [SPIRE 1.17.0](https://github.com/spiffe/spire/releases/tag/v1.17.0), [CNCF 25/12](https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/). SPIRE identifie des workloads, pas des personnes ; ne pas assimiler JWT-SVID à des attestations KYC.
+- Architecture : SPIRE server/agents isolés → deux workloads et deux vérificateurs JWT-SVID → politiques OPA et journal de compatibilité ; réutiliser tests de rotation du socle, séparer identités techniques des attestations civiles.
+- Prérequis : versions épinglées, clés jetables, matrice algorithmes, horloge synchronisée, 4–8 vCPU/8–16 Gio indicatifs, aucun KMS réel.
+- Tâches : 0,5 JP ADR et baseline P-256/P-384 ; 1 JP rotation contrôlée et compatibilité ES256/ES384 ; 1 JP tests de coexistence et rollback ; 0,5 JP revue indépendante. Dépendances L4/L5 et SUP-01/02.
+- Recette : 20 scénarios (baseline, rotation, clés expirées, algo non supporté, indisponibilité et retour arrière) ; zéro acceptation silencieuse de signature invalide, latence et interruption mesurées, politique et version du vérificateur traçables. Pas de revendication postquantique ni migration production.
+
+## EXT-20261227-06 — Privacy Controls as Code (priorité B/P1)
+- WATCH 09/12 ; Compliance #14/#19/#66, #63/#64 ; Finance #135 L0/L6/L7 ; offres #28/#31/#33 ; Meetups #24/#26. Avancé, 3 JP bruts ; DPO/juriste, GRC/Policy Engineer, QA.
+- Sources : [AMLA/EDPB](https://www.amla.europa.eu/amla-and-edpb-hold-roundtable-technology-providers-partnerships-information-sharing_en), [NIST Privacy Framework 1.1](https://www.nist.gov/news-events/news/2026/12/nist-finalizes-update-privacy-framework-releases-version-11). Cadre volontaire ; DOI à recontrôler ; aucune transposition juridique automatique.
+- Architecture : inventaire et finalités → profil OSCAL → OPA et service de rétention simulé sur PostgreSQL/stockage objet → preuves minimisées dans GRC. Réemploi des tests de tiers EXT-01 ; ici focus sur modèle transversal des règles de confidentialité, pas second test d'isolation.
+- Prérequis : dix contrôles originaux, classification de champs fictifs, matrice base légale/finalité/durée/exception/recours, oracle juriste/DPO et horloge de test.
+- Tâches : 1 JP mapping et oracle ; 1 JP politiques finalité/minimisation/rétention et exceptions ; 1 JP tests, rapport et revue indépendante. Dépendances OSC-02, GRC-02/04, L0/L6, EXT-01 si preuves partagées.
+- Recette : 10 contrôles × cas positif/négatif, absence de données personnelles brutes dans traces, effacement simulé vérifié avec limites sauvegardes, conservation légale distincte de suppression ordinaire, exception motivée/expirable, recours humain. Pas de conformité juridique affirmée. ConformAI : registre et preuves minimisées.
