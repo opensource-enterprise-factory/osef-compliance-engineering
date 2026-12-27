@@ -59,3 +59,36 @@ Source : [14 WATCH](../intelligence/2026/12/27-comp-01-14.md), [PR #83 fusionné
 - Prérequis : dix contrôles originaux, classification de champs fictifs, matrice base légale/finalité/durée/exception/recours, oracle juriste/DPO et horloge de test.
 - Tâches : 1 JP mapping et oracle ; 1 JP politiques finalité/minimisation/rétention et exceptions ; 1 JP tests, rapport et revue indépendante. Dépendances OSC-02, GRC-02/04, L0/L6, EXT-01 si preuves partagées.
 - Recette : 10 contrôles × cas positif/négatif, absence de données personnelles brutes dans traces, effacement simulé vérifié avec limites sauvegardes, conservation légale distincte de suppression ordinaire, exception motivée/expirable, recours humain. Pas de conformité juridique affirmée. ConformAI : registre et preuves minimisées.
+
+## EXT-20261227-07 — Risk-Based Perpetual KYC (priorité B/P1)
+- WATCH 07/08/10/11 ; Finance #110 et #135 L1/L4/L5/L7 ; appui #15/#69 ; offres Finance #138 ou #27/#28 selon périmètre ; Meetup #117. Avancé, 3 JP bruts ; AML/Policy/Data Engineer et QA.
+- Sources : [Veriff](https://www.veriff.com/pr-news/zombie-identities-attack-after-onboarding) données fournisseur non indépendantes ; [AMLA 02/12](https://www.amla.europa.eu/press-release-amla-publishes-guidelines-assessing-and-monitoring-money-laundering-risks_en), [GAFI](https://www.fatf-gafi.org/en/news/strategic-dialogue-2026.html), [MAS COSMIC](https://www.mas.gov.sg/regulation/anti-money-laundering/cosmic). Applicabilité locale à qualifier.
+- Architecture : dossiers fictifs PostgreSQL → événements (expiration, modification, récupération de compte, facteur risque) → OPA versionné → Yente avec listes exclusivement synthétiques ou mock explicite → workflow humain et preuve GRC. Réutiliser screening #110 et risques temporels 20/12 ; aucune liste réelle ni nouveau moteur AML.
+- Prérequis : 100 dossiers synthétiques réutilisables, oracle indépendant, règles datées, revue conformité, dictionnaire CDD/EDD/KYB/UBO/PEP, sanctions fictives et adverse media simulée.
+- Tâches : 0,75 JP définir déclencheurs et oracle ; 1 JP adapter règles versionnées et idempotence ; 0,75 JP scénarios de revue et recours ; 0,5 JP recette indépendante. Dépendances L1/L4/L5, EXT-KYC-RECON, lot REP-01.
+- Recette : 100 dossiers dont événements sans changement, preuves expirées, homonymies, cas ambigus, récupération de compte, changement de règle et source indisponible ; comparer à oracle, zéro rejet/acceptation sensible automatique, 100% des alertes ambiguës en revue, motifs et version tracés, métriques de faux positifs/temps mesurées sans extrapolation. Recours humain et parcours alternatif. Si biométrie ultérieure : FAR/FRR, FMR/FNMR, APCER/BPCER, échec acquisition et biais avec corpus autorisé distinct, incertitude ; synthétique seul insuffisant.
+
+## EXT-20261227-08 — Open Source Security Evidence Pipeline (priorité B/P1)
+- WATCH 05/14 ; Compliance #67 SUP-01/02, #62/#63/#64 ; coordination OSPO/Cloud Native ; offres #31/#33/#35 ; Meetups #23/#24. Intermédiaire–avancé, 3 JP bruts ; OSPO/DevSecOps/Security/QA.
+- Sources : [Scorecard 5.7.0](https://github.com/ossf/scorecard/releases/tag/v5.7.0), [Kyverno releases](https://github.com/kyverno/kyverno/releases). RC2 non stable ; évaluation expérimentale Scorecard distincte ; recontrôler avis/licences.
+- Architecture : trois dépôts jetables → Scorecard + SBOM + vérification de provenance → pipeline CI existant → adaptateur OSCAL et preuves ; politique OPA/Kyverno et gate RC réutilisés du 20/12. Scorecard mesure certaines pratiques, SBOM inventorie, provenance documente origine ; aucun outil ne certifie.
+- Prérequis : versions/digests et permissions lecture minimale, fixtures de provenance valide/invalide/absente, oracle et runner isolé. 
+- Tâches : 0,5 JP qualifier outils et recouvrement OSPO ; 1 JP collecter et normaliser résultats ; 1 JP tester preuves et gate RC2 comparatif ; 0,5 JP dossier et recette indépendante. Dépendances SUP-01/02, POL-01–04, OSC-02 et EVD.
+- Recette : trois dossiers reproductibles avec SBOM, score et provenance séparés ; preuve absente => UNKNOWN, altérée => FAIL, RC non promue ; aucun faux PASS ou score assimilé à conformité, aucun jeton réel dans journaux.
+
+## Synthèse, ordonnancement et décisions
+| Extension | JP bruts | Dépendance dominante | Priorité proposée |
+|---|---:|---|---|
+| 05 UMOA | 4 | #63/#64/#69 + juriste | A |
+| 01 Tiers KYC | 4 | Finance #135 L0/L4/L6 | A |
+| 04 Agents IA | 4 | #62/#68/#67 | A |
+| 02 Résilience KYC | 3 | Finance EXT-KYC-RECON | B |
+| 03 Agilité crypto | 3 | Finance L4/L5 et #67 | B |
+| 06 Privacy | 3 | #63/#66 + EXT-01 | B |
+| 07 pKYC | 3 | Finance #110/#135 | B |
+| 08 Supply chain | 3 | #67/#62/#63 | B |
+| Total | 27 | 216 h brutes | Net à estimer |
+
+Couverture WATCH : 01→03, 02→01, 03→02, 04→04, 05→08, 06→05, 07→07, 08→07, 09→01/06, 10→02/07, 11→07, 12→06, 13→04, 14→08. Aucun WATCH orphelin.
+Capacité historique PR #73 : 20×6h×70% = 84h productives/semaine pour tous travaux ; 216h brutes représentent 2,57 semaines de cette capacité théorique entière, pas un calendrier ni une capacité disponible. Priorité A = 12 JP/96h brutes, supérieure à une semaine de ce plafond. Proposition de séquence : S0 revue sources/écarts/capacité/ADR ; S1 socles A ; S2 recette A et préparation B ; S3 B sous réserve des gates et ressources. Aucune affectation nominative ni date ferme. Ne pas additionner ces charges au BP #82, aux 17 JP bruts du 20/12 ou aux charges Finance sans estimation du réemploi et du reste à faire.
+Après approbation : synchroniser les issues historiques sans créer de doublon, planifier les ressources réellement disponibles, implémenter par PR, relecture indépendante puis GO/NO-GO/BLOCKED. Aucun test ni déploiement effectué ; aucun contact, soumission upstream, changement tarif/SKU, modification de ConformAI ou fusion automatique.
