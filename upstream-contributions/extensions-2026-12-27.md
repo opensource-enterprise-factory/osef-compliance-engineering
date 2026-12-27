@@ -45,3 +45,34 @@ Statut CANDIDATE / NOT_RUN / NOT_SUBMITTED. Références : [WATCH #83](https://g
 - [Release 5.7.0](https://github.com/ossf/scorecard/releases/tag/v5.7.0), [issue #5587](https://github.com/ossf/scorecard/issues/5587) OPEN/non assignée, mise à jour 24/12 : URI de localisation SARIF par défaut comportant des espaces et échec de validation stricte rapporté. [PR #5588](https://github.com/ossf/scorecard/pull/5588) OPEN/non fusionnée, correctif déjà proposé ; ne pas produire de patch concurrent. Historique #3063 et #4619 cités par l'auteur, statut/détails à recontrôler si nécessaire. [LICENSE](https://github.com/ossf/scorecard/blob/main/LICENSE) Apache-2.0, blob 18f7f43fde86f7ef648559da1e3b2ba46c167f90.
 - Travail : reproduire sur fixture locale sans dépôt client, épingler version Scorecard et schéma [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json), valider URI et structure avec vérification de format activée. Comparer baseline et comportement attendu de la PR existante après lecture ; ne pas prétendre que GitHub code scanning affiche correctement le résultat sans preuve. Intégrer contrôle de validité avant import OSCAL ; score, SBOM et provenance distincts.
 - Livrables/gate : rapport validation et fixture synthétique, cas positif/négatif, éventuellement test de la PR d'autrui en local après vérification de sa provenance, observations utiles à transmettre uniquement après accord. Statut REVIEW_ONLY : aucune nouvelle PR de correction, aucun score assimilé à une certification.
+
+## UP-COMP-20261227-07 — Inji Verify : tests négatifs et résilience du parcours de vérification
+- P1, L4, Identity Engineer/API/Postman/QA + DPO ; 2 JP bruts proposés. WATCH 03/07/09/10/12, EXT-01/02/07, Finance #135 L4/L5/L7, #110/#113, Meetups Finance #115/#117/#136, Finance #138 ; Compliance #33 seulement pour lot de preuve distinct.
+- [Inji Verify #2577](https://github.com/inji/inji-verify/issues/2577) OPEN et assignée, mise à jour 16/12 : cas négatifs OpenID4VP dont les fixtures seraient valides et assertions limitées au HTTP 200 ; rapport communautaire, pas faille du moteur vérifiée. [#2584](https://github.com/inji/inji-verify/issues/2584) OPEN assignée, suite de conformité OpenID4VP ; éviter le travail parallèle. Aucune PR ouverte retrouvée par numéro #2577. [LICENSE du dépôt](https://github.com/inji/inji-verify/blob/master/LICENSE) Apache-2.0 observée sur branche par défaut, blob 1912d6241dd959e640d5832dcbf65bebb62d9014 ; l'organisation Inji annonce d'autres licences selon composants, vérifier ref exacte, ne pas généraliser.
+- Travail interne : utiliser exclusivement deux institutions fictives et fixtures #135, distinguer statut HTTP, validité cryptographique, expiration, révocation, statut indisponible et décision humaine AML. Comparer assertions existantes aux résultats attendus ; documenter parcours assisté et indisponibilité sans prétendre qu'un ticket spécifique demande ce dernier. Réutiliser K01–K10, oracle de réconciliation EXT-02 et pKYC EXT-07. Pas de nouvelle pile identité, aucun registre national ni identité réelle.
+- Livrables/gate : matrice test/fixture/attendu/réel, reproduction locale ou non-reproduction, proposition de test négatif complémentaire si besoin ; statut COORDINATION_REQUIRED car ticket assigné. Aucun patch concurrent, aucune interaction avec titulaire ou mainteneur sans accord explicite. Toute anomalie de sécurité nouvelle traitée par procédure privée. Aucun benchmark biométrique déduit du synthétique.
+
+## Synthèse de qualification et charges
+| Piste | Ticket de référence | État observé 27/12 | Décision proposée | JP bruts |
+|---|---|---|---|---:|
+| 01 SPIRE | #7563 / PR #7507 | ticket ouvert non assigné ; PR fusionnée | reproduction distincte et documentation | 2 |
+| 02 Assistant | #94 | ouvert non assigné ; dépendances en cours | attente release / doc interne | 2 |
+| 03 Kyverno | #19354/#19355 | ouverts non assignés, doublon apparent | un seul travail, réemploi #81 | 2 |
+| 04 OSCAL Compass | demos #57 | ouvert non assigné | qualifier pertinence de l'exemple, réemploi #81 | 2 |
+| 05 Trestle | #2523 | ouvert non assigné | reproduction ciblée, réemploi #81 | 2 |
+| 06 Scorecard | #5587 / PR #5588 | ouvert non assigné ; PR ouverte | REVIEW_ONLY, pas de patch concurrent | 1,5 |
+| 07 Inji Verify | #2577/#2584 | ouverts assignés | COORDINATION_REQUIRED, travail interne | 2 |
+| Total | | | | 13,5 |
+13,5 JP = 108 h brutes hypothétiques de préqualification. Delta net inconnu ; les 15 JP de #81 et 27 JP de #84 ne sont pas additionnables à cette enveloppe sans WBS et déduplication. Aucune charge client, aucun changement de BP #82 ou catalogue #86. Les tickets ouverts non assignés ne sont pas des tickets réservés ou forcément libres. Aucun ticket dédié à la documentation P-384, au privacy OSCAL, à la compatibilité OSCAL 1.2.3 ou aux parcours assistés Inji confirmé ; ne pas inventer de demande upstream.
+
+## Mobilisation proposée
+- Équipe Trust : 01/07, compétences PKI/Go/OpenID4VP/API et QA, coordination Finance #135.
+- Équipe Policy & AI : 02/03, compétences Kubernetes/Go/OPA/CLI et sécurité des agents, coordination AI Engineering.
+- Équipe Standards : 04/05, OSCAL/JSON/YAML/Python/pytest, fixture commune à #81 et #84.
+- Équipe Supply Chain : 06, Go/SARIF/SBOM/CI, coordination OSPO/Cloud Native.
+- Relecture transverse par un pair distinct, référent sécurité/juridique si nécessaire, responsable de parcours à désigner. Aucun ingénieur affecté nominativement. S0 sélectionner et qualifier licences/versions/PR ; S1 reproductions des tickets sans dépendance ; S2 revue interne et décision sur utilité/coordination ; aucune échéance de soumission imposée.
+- Priorité opérationnelle : reproduire Trestle #2523 ; consolider l'unique sujet Kyverno #19354/#19355 déjà dans #81 ; produire une revue non concurrente Scorecard #5588. Les autres pistes sont conditionnées à l'état des dépendances et autorisations. Préserver les échéances W3C de #81, ne pas réallouer automatiquement leurs ressources.
+- Mesurer : pistes qualifiées, reproduites, bloquées, doublons évités, artefacts relus, contributions autorisées/soumises/acceptées/fusionnées séparément. Aucun résultat upstream acquis.
+
+## Suite
+Après approbation, synchroniser les parcours historiques #36/#37/#39 et Finance #135 sans doublons. Décider si un suivi OSEF distinct est nécessaire pour les quatre pistes complémentaires après qualification. Réconcilier la PR #81 encore ouverte avec ce document avant toute exécution, sans fusion automatique de #81/#86 ou de cette PR. Aucun fork, commentaire, ticket, assignation ou PR externe effectué.
