@@ -8,3 +8,6 @@
 | COMP-MEETUP-005 | Conformité continue bancaire; banques/fintechs | 20 enjeux, 25 architecture, 45 démo de bout en bout, 30 panel | 008 |
 
 Avant événement : valider labs, recruter intervenants, préparer démo et fallback, recueillir consentement pour suivi commercial. Aucun événement ni intervenant confirmé.
+
+## Extensions de la veille
+- [29/12/2026 — huit WATCH, quatre variantes et rattachement KYC Finance #136](extensions-2026-12-29.md) (proposé, non programmé).
