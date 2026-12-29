@@ -13,3 +13,6 @@ Hypothèses FCFA HT, non tarifs de marché ni commandes. Marge brute = (prix - c
 | Academy (session) | ADVISE | 3 | 1.2 | 60% | Entreprises/universités; formation et labs |
 
 Acquisition : veille → labs → meetups → entretiens → diagnostic payant → BUILD → OPERATE. Valider prix, périmètre, SLA, coûts et licences auprès de prospects; pas de garantie de conformité réglementaire.
+
+## Extensions du portefeuille
+- [29/12/2026 — 9 SKU, 8 WATCH et 5 Meetups parents](extensions-2026-12-29.md) (candidats, non vendus ; prix et périmètres historiques préservés).
